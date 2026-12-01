@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的個人網站</title>
+
+  <title>TONIO — Personal Space</title>
+  <meta name="description" content="一個持續探索、創作與記錄的個人空間。">
 
   <style>
     * {
@@ -13,11 +15,20 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: #111111;
-      color: #eeeeee;
+      background: #111;
+      color: #eee;
       font-family: sans-serif;
       line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     header {
@@ -29,13 +40,19 @@
     }
 
     header h1 {
-      font-size: 20px;
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
     }
 
     nav a {
-      color: #aaaaaa;
-      text-decoration: none;
-      margin-left: 20px;
+      color: #999;
+      font-size: 14px;
+      transition: color 0.3s;
     }
 
     nav a:hover {
@@ -43,63 +60,175 @@
     }
 
     .hero {
-      padding: 120px 8% 100px;
+      min-height: 570px;
+      padding: 130px 8% 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .hero p {
-      color: #999999;
-      margin-bottom: 20px;
+    .eyebrow {
+      color: #888;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 35px;
     }
 
     .hero h2 {
-      font-size: clamp(36px, 7vw, 80px);
-      line-height: 1.2;
-      margin-bottom: 25px;
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -3px;
+      margin-bottom: 35px;
+    }
+
+    .hero h2 span {
+      color: #777;
+    }
+
+    .hero-description {
+      color: #999;
+      font-size: 16px;
+      max-width: 500px;
+    }
+
+    .scroll-note {
+      margin-top: 65px;
+      color: #666;
+      font-size: 12px;
+      letter-spacing: 2px;
     }
 
     .section {
-      padding: 70px 8%;
+      padding: 90px 8%;
       border-top: 1px solid #333;
     }
 
-    .section h2 {
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
       font-size: 32px;
-      margin-bottom: 30px;
+    }
+
+    .section-heading span {
+      color: #777;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
 
     .card {
       border: 1px solid #333;
-      padding: 25px;
-      margin-bottom: 15px;
-      border-radius: 12px;
+      padding: 30px;
+      min-height: 180px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      background: #1a1a1a;
+      border-color: #777;
+      transform: translateY(-3px);
+    }
+
+    .card-label {
+      color: #777;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
     }
 
     .card h3 {
-      margin-bottom: 10px;
+      font-size: 23px;
+      margin-bottom: 12px;
     }
 
     .card p {
-      color: #aaaaaa;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .journal-link {
+      display: block;
+    }
+
+    .journal-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .journal-card .arrow {
+      color: #777;
+      font-size: 30px;
+    }
+
+    .about-content {
+      max-width: 650px;
+      color: #aaa;
+      font-size: 18px;
+      line-height: 2.1;
+    }
+
+    .about-content strong {
+      color: #eee;
+      font-weight: 500;
     }
 
     footer {
-      padding: 40px 8%;
-      color: #777777;
+      padding: 35px 8%;
       border-top: 1px solid #333;
+      display: flex;
+      justify-content: space-between;
+      color: #666;
+      font-size: 12px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       header {
         flex-direction: column;
-        gap: 15px;
+        gap: 18px;
       }
 
-      nav a {
-        margin: 0 8px;
+      nav {
+        gap: 20px;
       }
 
       .hero {
-        padding-top: 80px;
+        min-height: 500px;
+        padding-top: 90px;
+      }
+
+      .hero h2 {
+        letter-spacing: -1px;
+      }
+
+      .section {
+        padding: 65px 8%;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 8px;
       }
     }
   </style>
@@ -107,8 +236,9 @@
 
 <body>
 
+  <!-- 導覽列 -->
   <header>
-    <h1>TONIO的網站.</h1>
+    <h1>TONIO.</h1>
 
     <nav>
       <a href="#projects">作品</a>
@@ -117,61 +247,132 @@
     </nav>
   </header>
 
+  <!-- 主視覺 -->
   <section class="hero">
-    <p>WELCOME TO MY PERSONAL SPACE</p>
+    <p class="eyebrow">WELCOME TO MY PERSONAL SPACE</p>
 
-    <h2>我正在為未來的自己，<br>打造一段精彩的自我介紹。</h2>
+    <h2>
+      我不急著成為<br>
+      <span>某一種人。</span>
+    </h2>
 
-    <p>
-      這裡是我的個人網站，記錄作品、生活，
-      以及每一段正在發生的故事。
+    <p class="hero-description">
+      這裡記錄我的探索、創作、學習，
+      以及那些尚未找到答案的事情。
+    </p>
+
+    <p class="scroll-note">
+      SCROLL TO EXPLORE ↓
     </p>
   </section>
 
+  <!-- 作品 -->
   <section class="section" id="projects">
-    <h2>Projects / 作品</h2>
 
-    <div class="card">
-      <h3>我的第一個作品</h3>
-      <p>這裡可以放作品介紹、圖片，以及作品連結。</p>
+    <div class="section-heading">
+      <h2>Projects / 作品</h2>
+      <span>THINGS I'VE MADE</span>
     </div>
 
-    <div class="card">
-      <h3>Coming Soon</h3>
-      <p>未來的作品會陸續放在這裡。</p>
+    <div class="project-grid">
+
+      <div class="card">
+        <p class="card-label">01 / PHYSICS</p>
+        <h3>斜坡步行馬</h3>
+        <p>
+          從物理實驗出發，探索摩擦力、斜面角度
+          與運動速度之間的關係。
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card-label">02 / PROGRAMMING</p>
+        <h3>Programming</h3>
+        <p>
+          記錄程式學習、演算法練習，
+          以及各種用程式解決問題的嘗試。
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card-label">03 / CREATIVE</p>
+        <h3>Creative Projects</h3>
+        <p>
+          一些關於文字、表演、創意
+          與生活觀察的作品。
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card-label">04 / EXPERIMENT</p>
+        <h3>Coming Soon</h3>
+        <p>
+          還在探索中的想法，
+          也值得被記錄下來。
+        </p>
+      </div>
+
     </div>
   </section>
 
-  
-<section class="section" id="journal">
-  <h2>Journal / 日誌</h2>
+  <!-- 日誌 -->
+  <section class="section" id="journal">
 
-  <a href="journal/" style="color: inherit; text-decoration: none;">
-    <div class="card">
-      <h3>2026.12.01 — 網站的開始</h3>
-      <p>
-        今天開始建立自己的網站。
-        希望這裡能成為記錄生活、作品與想法的地方。
-      </p>
+    <div class="section-heading">
+      <h2>Journal / 日誌</h2>
+      <span>THOUGHTS & STORIES</span>
     </div>
-  </a>
-</section>
 
+    <a class="journal-link" href="journal/">
+      <div class="card journal-card">
+        <div>
+          <p class="card-label">2026.12.01 / FIRST ENTRY</p>
+          <h3>開始建立自己的個人網站</h3>
+          <p>
+            從零開始，打造一個可以記錄作品、
+            生活與想法的地方。
+          </p>
+        </div>
 
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- 關於 -->
   <section class="section" id="about">
-    <h2>About / 關於我</h2>
 
-    <div class="card">
+    <div class="section-heading">
+      <h2>About / 關於我</h2>
+      <span>A LITTLE INTRODUCTION</span>
+    </div>
+
+    <div class="about-content">
       <p>
-        一個正在探索世界、學習新事物，
-        並試著留下生活紀錄的人。
+        我是一個喜歡<strong>探索不同領域</strong>、
+        嘗試新事物的人。
+      </p>
+
+      <p>
+        從物理、程式，到文字與創作，
+        我對世界總是有很多好奇。
+      </p>
+
+      <p>
+        這個網站，是我留給自己的一個空間。
+        記錄走過的路，也記錄還沒找到答案的問題。
       </p>
     </div>
+
   </section>
 
+  <!-- 頁尾 -->
   <footer>
-    © 2026 My Personal Website.
+    <span>© 2026 TONIO.</span>
+    <span>MADE WITH CURIOSITY.</span>
   </footer>
 
 </body>
 </html>
+
